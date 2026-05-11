@@ -1,0 +1,25 @@
+Database. sql
+
+CREATE DATABASE attendance_db;
+USE attendance_db;
+
+CREATE TABLE Students (
+  Student_ID INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Dept VARCHAR(20)
+);
+
+CREATE TABLE Attendance (
+  Student_ID INT,
+  Date DATE,
+  Status VARCHAR(10),
+  FOREIGN KEY (Student_ID) REFERENCES Students(Student_ID)
+);
+
+queries. sql
+SELECT s.Name, COUNT(*) 
+FROM Students s
+JOIN Attendance a ON s.Student_ID = a.Student_ID
+WHERE a.Status = 'Present'
+GROUP BY s.Student_ID
+HAVING COUNT(*) < 75;
